@@ -8,6 +8,7 @@
 
 @use "sass:meta";
 @use "sass:list";
+@use "sass:map";
 
 /// Default position of the close button. The first value should be `right` or `left`, and the second value should be `top` or `bottom`.
 /// @type List
@@ -74,7 +75,7 @@ $closebutton-color-hover: $black !default;
   // Check if the size name exists in the value map
   @else if map-has-key($value, $size) {
     // If it does, return the value
-    @return map-get($value, $size);
+    @return map.get($value, $size);
   }
 }
 

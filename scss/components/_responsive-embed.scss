@@ -7,6 +7,7 @@
 ////
 
 @use "sass:meta";
+@use "sass:map";
 
 /// Margin below a responsive embed container.
 /// @type Number
@@ -23,7 +24,7 @@ $responsive-embed-ratios: (
 /// @param {String|List} $ratio [default] - Ratio of the container. Can be a key from the `$responsive-embed-ratios` map or a list formatted as `x by y`.
 @mixin responsive-embed($ratio: default) {
   @if meta.type-of($ratio) == 'string' {
-    $ratio: map-get($responsive-embed-ratios, $ratio);
+    $ratio: map.get($responsive-embed-ratios, $ratio);
   }
   position: relative;
   height: 0;

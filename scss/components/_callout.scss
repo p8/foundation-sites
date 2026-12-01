@@ -6,6 +6,8 @@
 /// @group callout
 ////
 
+@use "sass:map";
+
 /// Default background color.
 /// @type Color
 $callout-background: $white !default;
@@ -50,7 +52,7 @@ $callout-link-tint: 30% !default;
 @mixin callout-base() {
   position: relative;
   margin: $callout-margin;
-  padding: map-get($callout-sizes, default);
+  padding: map.get($callout-sizes, default);
 
   border: $callout-border;
   border-radius: $callout-radius;

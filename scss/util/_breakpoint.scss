@@ -86,12 +86,12 @@ $breakpoint-classes: (small medium large) !default;
   @if meta.type-of($bp) == 'string' {
     @if map-has-key($breakpoints, $bp) {
       $name: $bp;
-      $bp: map-get($breakpoints, $name);
+      $bp: map.get($breakpoints, $name);
       $bp-next: -zf-map-next($breakpoints, $name);
     }
     @else if map-has-key($breakpoints-hidpi, $bp) {
       $name: $bp;
-      $bp: map-get($breakpoints-hidpi, $name);
+      $bp: map.get($breakpoints-hidpi, $name);
       $bp-next: -zf-map-next-number($breakpoints-hidpi, $bp);
       $hidpi: true;
     }
@@ -238,7 +238,7 @@ $breakpoint-classes: (small medium large) !default;
   }
   // Otherwise, return the value
   @else {
-    @return map-get($map, list.nth($values, $i));
+    @return map.get($map, list.nth($values, $i));
   }
 
 }
@@ -338,7 +338,7 @@ $breakpoint-classes: (small medium large) !default;
   // Check if the breakpoint name exists in the local config map
   @else if map-has-key($map, $value) {
     // If it does, just return the value
-    @return map-get($map, $value);
+    @return map.get($map, $value);
   }
   // Otherwise, find the next lowest breakpoint and return that value
   @else {
@@ -356,7 +356,7 @@ $breakpoint-classes: (small medium large) !default;
       }
     }
 
-    @return map-get($map, $anchor);
+    @return map.get($map, $anchor);
   }
 }
 

@@ -7,6 +7,7 @@
 ////
 
 @use "sass:math";
+@use "sass:map";
 
 /// Margin for button groups.
 /// @type Number
@@ -58,7 +59,7 @@ $buttongroup-radius-on-each: true !default;
     margin: 0;
     margin-#{$global-right}: $spacing;
     margin-bottom: $spacing;
-    font-size: map-get($button-sizes, default);
+    font-size: map.get($button-sizes, default);
 
     @if $global-flexbox {
       flex: 0 0 auto;

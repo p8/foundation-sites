@@ -7,6 +7,7 @@
 ////
 
 @use "sass:meta";
+@use "sass:map";
 
 /// Font family for button elements.
 /// @type Font
@@ -104,7 +105,7 @@ $button-responsive-expanded: false !default;
   border-radius: $button-radius;
   transition: $button-transition;
   font-family: $button-font-family;
-  font-size: map-get($button-sizes, default);
+  font-size: map.get($button-sizes, default);
   font-weight: $button-font-weight;
   -webkit-appearance: none; // sass-lint:disable-line no-vendor-prefixes
   line-height: 1;

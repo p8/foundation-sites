@@ -220,7 +220,7 @@ $buttongroup-radius-on-each: true !default;
     @include button-group;
 
     // Sizes
-    @each $size, $value in map-remove($button-sizes, default) {
+    @each $size, $value in map.remove($button-sizes, default) {
       &.#{$size} #{$buttongroup-child-selector} {
         font-size: $value;
       }

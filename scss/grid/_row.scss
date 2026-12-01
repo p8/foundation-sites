@@ -1,3 +1,4 @@
+@use "sass:list";
 // Foundation for Sites
 // https://get.foundation
 // Licensed under MIT Open Source
@@ -50,10 +51,10 @@
 ) {
   $margin: auto;
 
-  @if index($behavior, nest) != null {
+  @if list.index($behavior, nest) != null {
     @include grid-row-nest($gutters);
 
-    @if index($behavior, collapse) != null {
+    @if list.index($behavior, collapse) != null {
       margin-right: 0;
       margin-left: 0;
     }

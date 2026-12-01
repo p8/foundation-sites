@@ -73,7 +73,7 @@ $closebutton-color-hover: $black !default;
   }
 
   // Check if the size name exists in the value map
-  @else if map-has-key($value, $size) {
+  @else if map.has-key($value, $size) {
     // If it does, return the value
     @return map.get($value, $size);
   }

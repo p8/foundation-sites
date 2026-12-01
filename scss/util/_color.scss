@@ -1,3 +1,4 @@
+@use "sass:math";
 // Foundation for Sites
 // https://get.foundation
 // Licensed under MIT Open Source
@@ -28,9 +29,9 @@ $success-color: null !default;
 @function color-luminance($color) {
   // Adapted from: https://github.com/LeaVerou/contrast-ratio/blob/gh-pages/color.js
   // Formula: http://www.w3.org/TR/2008/REC-WCAG20-20081211/#relativeluminancedef
-  $red   : round(color.channel($color, "red", $space: rgb));
-  $green : round(color.channel($color, "green", $space: rgb));
-  $blue  : round(color.channel($color, "blue", $space: rgb));
+  $red   : math.round(color.channel($color, "red", $space: rgb));
+  $green : math.round(color.channel($color, "green", $space: rgb));
+  $blue  : math.round(color.channel($color, "blue", $space: rgb));
 
   $rgba: $red, $green, $blue;
   $rgba2: ();
@@ -64,7 +65,7 @@ $success-color: null !default;
     $ratio: divide(1, $ratio);
   }
 
-  $ratio: round($ratio * 10) * 0.1;
+  $ratio: math.round($ratio * 10) * 0.1;
 
   @return $ratio;
 }
@@ -80,7 +81,7 @@ $success-color: null !default;
   $contrast: color-contrast($base, list.nth($colors, 1));
   $best: list.nth($colors, 1);
 
-  @for $i from 2 through length($colors) {
+  @for $i from 2 through list.length($colors) {
     $current-contrast: color-contrast($base, list.nth($colors, $i));
     @if ($current-contrast - $contrast > $tolerance) {
       $contrast: color-contrast($base, list.nth($colors, $i));
@@ -106,7 +107,7 @@ $success-color: null !default;
   @if color.channel($color, "lightness", $space: hsl) > $threshold {
     $scale: -$scale;
   }
-  @return scale-color($color, $lightness: $scale);
+  @return color.scale($color, $lightness: $scale);
 }
 
 /// Get color from foundation-palette
@@ -115,7 +116,7 @@ $success-color: null !default;
 ///
 /// @returns {Color} color from foundation-palette
 @function get-color($key) {
-  @if map-has-key($foundation-palette, $key) {
+  @if map.has-key($foundation-palette, $key) {
     @return map.get($foundation-palette, $key);
   }
   @else {
@@ -125,27 +126,27 @@ $success-color: null !default;
 
 /// Transfers the colors in the `$foundation-palette` map into variables, such as `$primary-color` and `$secondary-color`. Call this mixin below the Global section of your settings file to properly migrate your codebase.
 @mixin add-foundation-colors() {
-  @if map-has-key($foundation-palette, primary) {
+  @if map.has-key($foundation-palette, primary) {
     $primary-color: map.get($foundation-palette, primary) !global;
   } @else {
     $primary-color: #1779ba !global;
   }
-  @if map-has-key($foundation-palette, secondary) {
+  @if map.has-key($foundation-palette, secondary) {
     $secondary-color: map.get($foundation-palette, secondary) !global;
   } @else {
     $secondary-color: #767676 !global;
   }
-  @if map-has-key($foundation-palette, success) {
+  @if map.has-key($foundation-palette, success) {
     $success-color: map.get($foundation-palette, success) !global;
   } @else {
     $success-color: #3adb76 !global;
   }
-  @if map-has-key($foundation-palette, warning) {
+  @if map.has-key($foundation-palette, warning) {
     $warning-color: map.get($foundation-palette, warning) !global;
   } @else {
     $warning-color: #ffae00 !global;
   }
-  @if map-has-key($foundation-palette, alert) {
+  @if map.has-key($foundation-palette, alert) {
     $alert-color: map.get($foundation-palette, alert) !global;
   } @else {
     $alert-color: #cc4b37 !global;

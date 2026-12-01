@@ -1,3 +1,4 @@
+@use "sass:color";
 // Foundation for Sites
 // https://get.foundation
 // Licensed under MIT Open Source
@@ -67,7 +68,7 @@ $slider-transition: all 0.2s ease-in-out !default;
   @include disable-mouse-outline;
 
   &:hover {
-    background-color: scale-color($slider-handle-background, $lightness: -15%);
+    background-color: color.scale($slider-handle-background, $lightness: -15%);
   }
 
   &.is-dragging {

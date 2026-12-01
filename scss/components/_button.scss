@@ -1,3 +1,4 @@
+@use "sass:color";
 // Foundation for Sites
 // https://get.foundation
 // Licensed under MIT Open Source
@@ -36,7 +37,7 @@ $button-background: $primary-color !default;
 
 /// Background color on hover for buttons.
 /// @type Color
-$button-background-hover: scale-color($button-background, $lightness: -15%) !default;
+$button-background-hover: color.scale($button-background, $lightness: -15%) !default;
 
 /// Font color for buttons.
 /// @type List
@@ -194,7 +195,7 @@ $button-responsive-expanded: false !default;
   }
 
   @if $background-hover == auto {
-    $background-hover: scale-color($background, $lightness: $background-hover-lightness);
+    $background-hover: color.scale($background, $lightness: $background-hover-lightness);
   }
 
   // Default and disabled states
@@ -231,7 +232,7 @@ $button-responsive-expanded: false !default;
   $hover-lightness: $button-hollow-hover-lightness,
   $border-width: $button-hollow-border-width
 ) {
-  $color-hover: scale-color($color, $lightness: $hover-lightness);
+  $color-hover: color.scale($color, $lightness: $hover-lightness);
 
   // Default and disabled states
   &,
@@ -266,7 +267,7 @@ $button-responsive-expanded: false !default;
   $color: $button-background,
   $hover-lightness: $button-hollow-hover-lightness
 ) {
-  $color-hover: scale-color($color, $lightness: $hover-lightness);
+  $color-hover: color.scale($color, $lightness: $hover-lightness);
 
   // Default and disabled states
   &,
@@ -337,7 +338,7 @@ $button-responsive-expanded: false !default;
     @include button($style: none);
 
     // Sizes
-    @each $size, $value in map-remove($button-sizes, default) {
+    @each $size, $value in map.remove($button-sizes, default) {
       &.#{$size} {
         font-size: $value;
       }

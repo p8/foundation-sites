@@ -1,3 +1,4 @@
+@use "sass:color";
 // Foundation for Sites
 // https://get.foundation
 // Licensed under MIT Open Source
@@ -70,7 +71,7 @@ $callout-link-tint: 30% !default;
 /// Generate quick styles for a callout using a single color as a baseline.
 /// @param {Color} $color [$callout-background] - Color to use.
 @mixin callout-style($color: $callout-background) {
-  $background: scale-color($color, $lightness: $callout-background-fade);
+  $background: color.scale($color, $lightness: $callout-background-fade);
 
   background-color: $background;
   color: color-pick-contrast($background, ($callout-font-color, $callout-font-color-alt));
@@ -101,7 +102,7 @@ $callout-link-tint: 30% !default;
       }
     }
 
-    @each $size, $padding in map-remove($callout-sizes, default) {
+    @each $size, $padding in map.remove($callout-sizes, default) {
       &.#{$size} {
         @include callout-size($padding);
       }

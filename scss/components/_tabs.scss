@@ -1,3 +1,4 @@
+@use "sass:color";
 // Foundation for Sites
 // https://get.foundation
 // Licensed under MIT Open Source
@@ -96,7 +97,7 @@ $tab-content-padding: 1rem !default;
 
     &:hover {
       background: $background-hover;
-      color: scale-color($color, $lightness: -14%);
+      color: color.scale($color, $lightness: -14%);
     }
 
     &:focus,

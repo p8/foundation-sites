@@ -27,8 +27,7 @@
     "test:bundle:single-process": "mocha-headless-chrome -a ignore-resource-errors -a single-process -a no-sandbox -a disable-setuid-sandbox -a disable-dev-shm-usage -f test/bundle/index.html",
     "test:visual": "gulp test --color",
     "deploy": "gulp deploy --color",
-    "deploy:prep": "gulp deploy:prep --color",
-    "prepare": "husky install"
+    "deploy:prep": "gulp deploy:prep --color"
   },
   "peerDependencies": {
     "jquery": ">=3.6.0",
@@ -161,6 +160,5 @@
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
     }
-  },
-  "dependencies": {}
+  }
 }

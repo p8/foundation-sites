@@ -4944,16 +4944,16 @@ a.thumbnail image {
     display: none;
   }
 }
-html.is-reveal-open {
+html:has(.reveal[aria-hidden=false]) {
   position: fixed;
   width: 100%;
   overflow-y: hidden;
 }
-html.is-reveal-open.zf-has-scroll {
+html:has(.reveal[aria-hidden=false]).zf-has-scroll {
   overflow-y: scroll;
   -webkit-overflow-scrolling: touch;
 }
-html.is-reveal-open body {
+html:has(.reveal[aria-hidden=false]) body {
   overflow-y: hidden;
 }
 
